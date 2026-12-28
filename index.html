@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d7be0">
+<meta name="theme-color" content="#0a6fd1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meta Trader 5">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Meta Trader 5</title>
-<link rel="apple-touch-icon" sizes="180x180" href="file:///storage/emulated/0/Pictures/MT5.png">
-<link rel="icon" type="image/png" sizes="512x512" href="file:///storage/emulated/0/Pictures/MT5.png">
 <style>
 :root { color-scheme:dark; --blue:#3fa9ff; --red:#ff453a; --grey:#8e8e93; --sep:#2c2c2e; }
 * { box-sizing:border-box; }
@@ -512,89 +510,130 @@ body, body * { font-weight:700 !important; }
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Exact MT5 App Icon from phone storage ---------- */
-// Phone file: /Internal storage/Pictures/MT5.png => /storage/emulated/0/Pictures/MT5.png
-const ICON_CANDIDATES = [
-  'file:///storage/emulated/0/Pictures/MT5.png',
-  '../Pictures/MT5.png',
-  'Pictures/MT5.png',
-  '/Internal storage/Pictures/MT5.png',
-  'MT5.png'
-];
+/* ---------- Meta Trader 5 App Icon (three-petal glossy "5") ---------- */
+const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1ca3ff"/><stop offset=".55" stop-color="#0d7be0"/><stop offset="1" stop-color="#0756b3"/>
+</linearGradient>
+<pattern id="gridS" width="32" height="32" patternUnits="userSpaceOnUse">
+<path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.2"/>
+</pattern>
+<pattern id="gridL" width="128" height="128" patternUnits="userSpaceOnUse">
+<path d="M128 0H0V128" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.8"/>
+</pattern>
+<linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#9be37e"/><stop offset=".5" stop-color="#55b343"/><stop offset="1" stop-color="#267521"/>
+</linearGradient>
+<linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff48f"/><stop offset=".5" stop-color="#e2c125"/><stop offset="1" stop-color="#967607"/>
+</linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a7dcff"/><stop offset=".5" stop-color="#4291d6"/><stop offset="1" stop-color="#19558f"/>
+</linearGradient>
+<radialGradient id="orbGreen" cx=".35" cy=".3" r=".72">
+<stop offset="0" stop-color="#e6ffdb"/><stop offset=".35" stop-color="#7ad466"/><stop offset=".8" stop-color="#35942c"/><stop offset="1" stop-color="#1c5c18"/>
+</radialGradient>
+<radialGradient id="orbYellow" cx=".35" cy=".3" r=".72">
+<stop offset="0" stop-color="#ffffcf"/><stop offset=".35" stop-color="#f2d54b"/><stop offset=".8" stop-color="#b59412"/><stop offset="1" stop-color="#705a05"/>
+</radialGradient>
+<radialGradient id="orbBlue" cx=".35" cy=".3" r=".72">
+<stop offset="0" stop-color="#e3f5ff"/><stop offset=".35" stop-color="#6cb6ef"/><stop offset=".8" stop-color="#246bb0"/><stop offset="1" stop-color="#124070"/>
+</radialGradient>
+<radialGradient id="disc" cx=".4" cy=".35" r=".75">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#f3f5f7"/><stop offset="1" stop-color="#c9cfd6"/>
+</radialGradient>
+<linearGradient id="discShade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".56" stop-color="#8a949e" stop-opacity=".22"/><stop offset="1" stop-color="#5b646d" stop-opacity=".32"/>
+</linearGradient>
+<linearGradient id="five" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffca57"/><stop offset=".5" stop-color="#ff9419"/><stop offset="1" stop-color="#e85000"/>
+</linearGradient>
+<filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+<feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#002a5c" flood-opacity=".42"/>
+</filter>
+<filter id="discShadow" x="-40%" y="-40%" width="180%" height="180%">
+<feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#001f42" flood-opacity=".48"/>
+</filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#gridS)"/>
+<rect width="512" height="512" fill="url(#gridL)"/>
+<g transform="translate(256 256)">
+<!-- Top Green Petal -->
+<g filter="url(#softShadow)">
+<path d="M0 -236 C68 -236 112 -194 112 -142 C112 -102 86 -68 48 -44 L36 -18 L0 -58 L-36 -18 L-48 -44 C-86 -68 -112 -102 -112 -142 C-112 -194 -68 -236 0 -236 Z" fill="url(#gGreen)" stroke="#1c6519" stroke-width="7" stroke-linejoin="round"/>
+<path d="M-84 -140 C-84 -184 -50 -216 0 -216 C50 -216 84 -184 84 -140" fill="none" stroke="#e9ffe0" stroke-opacity=".72" stroke-width="5"/>
+<ellipse cx="0" cy="-152" rx="46" ry="62" fill="url(#orbGreen)" stroke="#1c5c18" stroke-opacity=".55" stroke-width="3"/>
+</g>
+<!-- Bottom-Right Blue Petal -->
+<g filter="url(#softShadow)" transform="rotate(120)">
+<path d="M0 -236 C68 -236 112 -194 112 -142 C112 -102 86 -68 48 -44 L36 -18 L0 -58 L-36 -18 L-48 -44 C-86 -68 -112 -102 -112 -142 C-112 -194 -68 -236 0 -236 Z" fill="url(#gBlue)" stroke="#154c80" stroke-width="7" stroke-linejoin="round"/>
+<path d="M-84 -140 C-84 -184 -50 -216 0 -216 C50 -216 84 -184 84 -140" fill="none" stroke="#eaf6ff" stroke-opacity=".72" stroke-width="5"/>
+<ellipse cx="0" cy="-152" rx="46" ry="62" fill="url(#orbBlue)" stroke="#124070" stroke-opacity=".55" stroke-width="3"/>
+</g>
+<!-- Bottom-Left Yellow Petal -->
+<g filter="url(#softShadow)" transform="rotate(240)">
+<path d="M0 -236 C68 -236 112 -194 112 -142 C112 -102 86 -68 48 -44 L36 -18 L0 -58 L-36 -18 L-48 -44 C-86 -68 -112 -102 -112 -142 C-112 -194 -68 -236 0 -236 Z" fill="url(#gYellow)" stroke="#806406" stroke-width="7" stroke-linejoin="round"/>
+<path d="M-84 -140 C-84 -184 -50 -216 0 -216 C50 -216 84 -184 84 -140" fill="none" stroke="#fffce0" stroke-opacity=".78" stroke-width="5"/>
+<ellipse cx="0" cy="-152" rx="46" ry="62" fill="url(#orbYellow)" stroke="#705a05" stroke-opacity=".55" stroke-width="3"/>
+</g>
+<!-- Center White Disc + 5 -->
+<g filter="url(#discShadow)">
+<circle cx="0" cy="0" r="112" fill="url(#disc)" stroke="#7d8791" stroke-width="4"/>
+<circle cx="0" cy="0" r="112" fill="url(#discShade)"/>
+<circle cx="0" cy="0" r="103" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.5"/>
+</g>
+<text x="0" y="64" text-anchor="middle" font-family="Arial Black, Impact, Arial, Helvetica, sans-serif" font-size="172" font-weight="900" fill="url(#five)" stroke="#ffffff" stroke-width="12" paint-order="stroke" stroke-linejoin="round">5</text>
+<text x="0" y="64" text-anchor="middle" font-family="Arial Black, Impact, Arial, Helvetica, sans-serif" font-size="172" font-weight="900" fill="url(#five)">5</text>
+</g>
+</svg>`;
 
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Cannot load ' + src));
-    img.src = src;
-  });
-}
-
-async function findIconSource() {
-  for (const src of ICON_CANDIDATES) {
-    try {
-      await loadImage(src);
-      return src;
-    } catch (e) {}
-  }
-  return null;
-}
-
-function rasterizeFromImage(img, size) {
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  c.getContext('2d').drawImage(img, 0, 0, size, size);
-  return c.toDataURL('image/png');
-}
-
-async function installAppIcon() {
-  const source = await findIconSource();
-  let src180 = source || 'file:///storage/emulated/0/Pictures/MT5.png';
-  let src192 = src180;
-  let src512 = src180;
-
-  if (source) {
-    try {
-      const img = await loadImage(source);
-      src180 = rasterizeFromImage(img, 180);
-      src192 = rasterizeFromImage(img, 192);
-      src512 = rasterizeFromImage(img, 512);
-    } catch (err) {
-      // Canvas taint on file:// -> use exact file URL directly
-      src180 = source;
-      src192 = source;
-      src512 = source;
-    }
-  }
-
+function installAppIcon() {
+  const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(APP_ICON_SVG);
   let fav = document.querySelector('link[rel="icon"]');
   if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
-  fav.type = 'image/png';
-  fav.href = src512;
+  fav.type = 'image/svg+xml';
+  fav.href = svgUrl;
 
-  let apple = document.querySelector('link[rel="apple-touch-icon"]');
-  if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
-  apple.sizes = '180x180';
-  apple.href = src180;
+  const rasterize = size => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        c.getContext('2d').drawImage(img, 0, 0, size, size);
+        resolve(c.toDataURL('image/png'));
+      } catch (e) { reject(e); }
+    };
+    img.onerror = reject;
+    img.src = svgUrl;
+  });
 
-  const manifest = {
-    name: 'Meta Trader 5',
-    short_name: 'Meta Trader 5',
-    start_url: location.pathname + location.search,
-    display: 'standalone',
-    background_color: '#0d7be0',
-    theme_color: '#0d7be0',
-    icons: [
-      { src: src192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: src512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: src512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-    ]
-  };
-  let mlink = document.querySelector('link[rel="manifest"]');
-  if (!mlink) { mlink = document.createElement('link'); mlink.rel = 'manifest'; document.head.appendChild(mlink); }
-  mlink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  Promise.all([rasterize(180), rasterize(192), rasterize(512)]).then(([png180, png192, png512]) => {
+    window.APP_ICON_PNG_512 = png512;
+    let apple = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
+    apple.sizes = '180x180';
+    apple.href = png180;
+
+    const manifest = {
+      name: 'Meta Trader 5',
+      short_name: 'Meta Trader 5',
+      start_url: location.pathname + location.search,
+      display: 'standalone',
+      background_color: '#0a6fd1',
+      theme_color: '#0a6fd1',
+      icons: [
+        { src: png192, sizes: '192x192', type: 'image/png' },
+        { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: png512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    };
+    let mlink = document.querySelector('link[rel="manifest"]');
+    if (!mlink) { mlink = document.createElement('link'); mlink.rel = 'manifest'; document.head.appendChild(mlink); }
+    mlink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  }).catch(err => console.warn('App icon setup failed', err));
 }
 installAppIcon();
 
